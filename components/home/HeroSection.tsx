@@ -81,7 +81,7 @@ export default function HeroSection({ hero }: Props) {
           tl.to(
             split.chars[i]!,
             {
-              color: colors[i % colors.length],
+              color: colors[i % colors.length] ?? "var(--accent)",
               duration: 0.4,
               ease: "power2.out",
             },
@@ -100,7 +100,7 @@ export default function HeroSection({ hero }: Props) {
             if (!split) return;
             for (let i = 0; i < split.chars.length; i++) {
               gsap.to(split.chars[i]!, {
-                color: colors[(i + offset) % colors.length],
+                color: colors[(i + offset) % colors.length] ?? "var(--accent)",
                 duration: 1.2,
                 ease: "power1.inOut",
               });

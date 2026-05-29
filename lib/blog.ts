@@ -13,7 +13,7 @@ export interface BlogPostMeta {
   readingTime: string;
   gradientFrom: string;
   gradientTo: string;
-  image?: string;
+  image?: string | undefined;
   featured?: boolean;
 }
 

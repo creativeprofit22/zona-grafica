@@ -117,7 +117,7 @@ function DiagonalReveal({
   delay = 0,
 }: {
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -160,7 +160,7 @@ function CategoryImageWrap({
 }: {
   category: string;
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
   index: number;
   staggerIndex?: number;
 }) {
@@ -185,7 +185,7 @@ function YouTubeThumbnail({
   alt: string;
   fill: boolean;
   sizes: string;
-  className?: string;
+  className?: string | undefined;
 }) {
   const [imgSrc, setImgSrc] = useState(src);
 
@@ -203,7 +203,7 @@ function YouTubeThumbnail({
       alt={alt}
       fill={fill}
       sizes={sizes}
-      className={className}
+      className={className ?? ""}
       onError={handleError}
     />
   );
@@ -278,7 +278,7 @@ function VideoCard({
                 alt={project.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 66vw"
-                className={styles.image}
+                className={styles.image ?? ""}
               />
               <PlayOverlay onClick={handlePlay} />
             </CategoryImageWrap>
@@ -296,7 +296,7 @@ function VideoCard({
             alt={project.title}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className={styles.image}
+            className={styles.image ?? ""}
           />
           <PlayOverlay onClick={handlePlay} />
         </CategoryImageWrap>
@@ -351,7 +351,7 @@ function ProjectCard({
                 alt={project.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 66vw"
-                className={styles.image}
+                className={styles.image ?? ""}
               />
             </CategoryImageWrap>
           </ParallaxDrift>
@@ -368,7 +368,7 @@ function ProjectCard({
             alt={project.title}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className={styles.image}
+            className={styles.image ?? ""}
           />
         </CategoryImageWrap>
       )}

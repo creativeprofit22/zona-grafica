@@ -31,14 +31,15 @@ export default function ServicesList({ services }: Props) {
 
       mm.add("(min-width: 769px)", () => {
         wrappers.forEach((wrapper, i) => {
-          if (i === wrappers.length - 1) return;
+          const next = wrappers[i + 1];
+          if (!next) return;
 
           gsap.to(wrapper, {
             scale: 0.96,
 
             ease: "none",
             scrollTrigger: {
-              trigger: wrappers[i + 1],
+              trigger: next,
               start: "top bottom",
               end: "top 10%",
               scrub: true,

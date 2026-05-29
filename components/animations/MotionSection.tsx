@@ -12,9 +12,9 @@ type RevealVariant =
 
 interface Props {
   children: ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
-  id?: string;
+  className?: string | undefined;
+  style?: React.CSSProperties | undefined;
+  id?: string | undefined;
   as?: "section" | "div" | "footer";
   /** When true, child elements stagger in one by one (CSS-only, 0.1s increments). */
   stagger?: boolean;

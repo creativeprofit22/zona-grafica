@@ -103,7 +103,7 @@ export function articleSchema({
   description: string;
   datePublished: string;
   url: string;
-  image?: string;
+  image?: string | undefined;
   locale?: Locale;
 }) {
   return {

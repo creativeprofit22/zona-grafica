@@ -72,10 +72,10 @@ function StringField({
   onChange,
   fieldKey,
 }: {
-  label?: string;
+  label?: string | undefined;
   value: string;
   onChange: (val: string) => void;
-  fieldKey?: string;
+  fieldKey?: string | undefined;
 }) {
   const isLong = isLongString(value);
   const isImg = fieldKey ? isImageField(fieldKey) : false;
@@ -127,7 +127,7 @@ function NumberField({
   value,
   onChange,
 }: {
-  label?: string;
+  label?: string | undefined;
   value: number;
   onChange: (val: number) => void;
 }) {
@@ -154,7 +154,7 @@ function BooleanField({
   value,
   onChange,
 }: {
-  label?: string;
+  label?: string | undefined;
   value: boolean;
   onChange: (val: boolean) => void;
 }) {
@@ -184,7 +184,7 @@ function ColorField({
   value,
   onChange,
 }: {
-  label?: string;
+  label?: string | undefined;
   value: string;
   onChange: (val: string) => void;
 }) {
@@ -231,8 +231,8 @@ function Field({
 }: {
   value: unknown;
   onChange: (val: unknown) => void;
-  label?: string;
-  fieldKey?: string;
+  label?: string | undefined;
+  fieldKey?: string | undefined;
   depth?: number;
 }) {
   // String

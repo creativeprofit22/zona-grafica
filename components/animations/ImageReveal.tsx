@@ -21,9 +21,9 @@ interface Props {
   /** Slight inner scale zoom during reveal. Default: true */
   scaleReveal?: boolean;
   /** Extra class on the outer wrapper */
-  className?: string;
+  className?: string | undefined;
   /** Extra inline styles */
-  style?: React.CSSProperties;
+  style?: React.CSSProperties | undefined;
 }
 
 const directionClass: Record<Direction, string> = {

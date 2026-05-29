@@ -6,7 +6,7 @@ import styles from "./MagneticButton.module.css";
 
 interface MagneticButtonProps {
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
   strength?: number;
 }
 

@@ -13,9 +13,9 @@ interface Props {
   /** Vertical drift distance in px. Default: 30 */
   distance?: number;
   /** Extra class on the outer wrapper */
-  className?: string;
+  className?: string | undefined;
   /** Extra inline styles */
-  style?: React.CSSProperties;
+  style?: React.CSSProperties | undefined;
 }
 
 /**

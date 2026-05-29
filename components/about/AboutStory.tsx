@@ -28,7 +28,7 @@ export default function AboutStory({ segments }: Props) {
   const plainText = segments.map((s) => s.text).join(" ");
 
   // Split segments into two paragraphs at roughly the midpoint
-  const allWords: { word: string; style?: string }[] = [];
+  const allWords: { word: string; style?: string | undefined }[] = [];
   for (const seg of segments) {
     for (const w of seg.text.split(" ")) {
       if (w) allWords.push({ word: w, style: seg.style });
@@ -110,7 +110,7 @@ export default function AboutStory({ segments }: Props) {
     { scope: milestonesRef },
   );
 
-  const renderWords = (words: { word: string; style?: string }[]) =>
+  const renderWords = (words: { word: string; style?: string | undefined }[]) =>
     words.map((w, i) => (
       <span
         // biome-ignore lint/suspicious/noArrayIndexKey: stable word order

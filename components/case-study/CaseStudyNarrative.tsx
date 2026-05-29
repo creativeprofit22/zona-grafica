@@ -13,7 +13,7 @@ interface Props {
   brief: string;
   approach: string;
   result: string;
-  stats?: CaseStudyStat[];
+  stats?: CaseStudyStat[] | undefined;
 }
 
 const blocks = [
