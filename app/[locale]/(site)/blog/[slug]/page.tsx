@@ -5,7 +5,6 @@ import BlogCTA from "@/components/blog/BlogCTA";
 import PostContent from "@/components/blog/PostContent";
 import PostHeader from "@/components/blog/PostHeader";
 import RelatedPosts from "@/components/blog/RelatedPosts";
-import ScrollProgress from "@/components/effects/ScrollProgress";
 import { localeAlternates } from "@/lib/alternates";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { articleSchema, breadcrumbSchema } from "@/lib/jsonld";
@@ -69,7 +68,6 @@ export default async function BlogPostPage({ params }: Props) {
         }}
       />
 
-      <ScrollProgress color={post.meta.gradientFrom} />
       <PostHeader meta={post.meta} />
       <PostContent
         source={post.content}

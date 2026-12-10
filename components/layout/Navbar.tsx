@@ -1,8 +1,5 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -21,8 +18,6 @@ const navItems = [
   { number: "06", key: "contact", href: "/contacto" },
 ] as const;
 
-gsap.registerPlugin(ScrollTrigger);
-
 export default function Navbar() {
   const t = useTranslations();
   const pathname = usePathname();
@@ -32,7 +27,6 @@ export default function Navbar() {
   const [heroDark, setHeroDark] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const navRef = useRef<HTMLElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
   const lastScrollY = useRef(0);
 
   // Detect scroll position and direction
@@ -86,24 +80,6 @@ export default function Navbar() {
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
-
-  // Scroll progress bar
-  useGSAP(
-    () => {
-      if (!progressRef.current) return;
-      gsap.to(progressRef.current, {
-        scaleX: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: document.documentElement,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.3,
-        },
-      });
-    },
-    { scope: navRef },
-  );
 
   // Section-aware active tracking
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-observe sections on route change
@@ -201,11 +177,6 @@ export default function Navbar() {
             </button>
           </div>
         </div>
-        <div
-          ref={progressRef}
-          className={styles.progressBar}
-          aria-hidden="true"
-        />
       </nav>
 
       {/* ── Mobile Overlay ── */}

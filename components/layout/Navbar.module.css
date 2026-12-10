@@ -21,19 +21,6 @@
     transform var(--duration-normal) var(--ease-out);
 }
 
-/* ─── Progress Bar ───────────────────────────────────── */
-.progressBar {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  pointer-events: none;
-}
-
 /* Hidden state — slides up when scrolling down */
 .nav.hidden {
   transform: translateY(-100%);

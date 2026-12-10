@@ -29,7 +29,7 @@ components/
   case-study/        # Narrative, gallery, testimonial, related
   contact/           # Form, info, hero
   animations/        # ImageReveal, ParallaxDrift, MotionSection
-  effects/           # CustomCursor, SmoothScroll, PageTransition, ScrollProgress
+  effects/           # CustomCursor, SmoothScroll, PageTransition
   layout/            # Navbar, Footer, NewsletterForm
   ui/                # MagneticButton, PullQuote, SectionNumber
   admin/             # Charts
