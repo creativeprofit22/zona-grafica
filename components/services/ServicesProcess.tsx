@@ -3,39 +3,21 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import styles from "./ServicesProcess.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
-  {
-    number: "01",
-    title: "Escuchamos",
-    description:
-      "Entendemos tu negocio, tu audiencia y tus objetivos antes de tocar un solo pixel.",
-  },
-  {
-    number: "02",
-    title: "Investigamos",
-    description:
-      "Analizamos el mercado, la competencia y las oportunidades para definir la estrategia.",
-  },
-  {
-    number: "03",
-    title: "Creamos",
-    description:
-      "Diseñamos, iteramos y refinamos hasta que cada pieza comunique exactamente lo que debe.",
-  },
-  {
-    number: "04",
-    title: "Entregamos",
-    description:
-      "Archivos listos para producción, guías de uso y soporte post-entrega incluido.",
-  },
-];
+  { number: "01", key: "listen" },
+  { number: "02", key: "research" },
+  { number: "03", key: "create" },
+  { number: "04", key: "deliver" },
+] as const;
 
 export default function ServicesProcess() {
+  const t = useTranslations("services");
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -106,8 +88,8 @@ export default function ServicesProcess() {
     <section ref={sectionRef} className={styles.section} data-theme="cream">
       <div className={styles.inner}>
         <div className={styles.header}>
-          <span className={styles.label}>(proceso)</span>
-          <h2 className={styles.title}>Así trabajamos</h2>
+          <span className={styles.label}>{t("processLabel")}</span>
+          <h2 className={styles.title}>{t("processTitle")}</h2>
         </div>
 
         <ol className={styles.list}>
@@ -116,9 +98,13 @@ export default function ServicesProcess() {
               <div className={styles.stepContent}>
                 <div className={styles.stepHeader}>
                   <span className={styles.stepNumber}>{step.number}</span>
-                  <h3 className={styles.stepTitle}>{step.title}</h3>
+                  <h3 className={styles.stepTitle}>
+                    {t(`steps.${step.key}.title`)}
+                  </h3>
                 </div>
-                <p className={styles.stepDescription}>{step.description}</p>
+                <p className={styles.stepDescription}>
+                  {t(`steps.${step.key}.description`)}
+                </p>
               </div>
             </li>
           ))}

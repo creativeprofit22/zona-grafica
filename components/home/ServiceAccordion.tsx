@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import type { Service } from "@/types/content";
@@ -19,6 +20,7 @@ export default function ServiceAccordion({ services }: Props) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [tappedId, setTappedId] = useState<string | null>(null);
   const cursorImgRef = useRef<HTMLDivElement>(null);
+  const t = useTranslations("services");
   const sectionRef = useRef<HTMLElement>(null);
   const mousePos = useRef({ x: 0, y: 0 });
   const animFrame = useRef<number>(0);
@@ -154,8 +156,8 @@ export default function ServiceAccordion({ services }: Props) {
       onMouseMove={handleMouseMove}
     >
       <div className={styles.header}>
-        <span className={styles.label}>(servicios)</span>
-        <h2 className={styles.title}>Lo que hacemos</h2>
+        <span className={styles.label}>{t("label")}</span>
+        <h2 className={styles.title}>{t("homeTitle")}</h2>
       </div>
 
       <div className={styles.list}>

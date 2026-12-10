@@ -47,5 +47,33 @@
   "language": {
     "switchTo": "Español",
     "current": "English"
+  },
+  "services": {
+    "label": "(services)",
+    "annotation": "creative services",
+    "titleLead": "What we",
+    "titleAccent": "do",
+    "homeTitle": "What we do",
+    "subtitle": "Every service is a process, not a price list. We research, design, iterate and deliver work that works.",
+    "processLabel": "(process)",
+    "processTitle": "How we work",
+    "steps": {
+      "listen": {
+        "title": "We listen",
+        "description": "We get to know your business, your audience and your goals before touching a single pixel."
+      },
+      "research": {
+        "title": "We research",
+        "description": "We study the market, the competition and the opportunities to shape the strategy."
+      },
+      "create": {
+        "title": "We create",
+        "description": "We design, iterate and refine until every piece says exactly what it should."
+      },
+      "deliver": {
+        "title": "We deliver",
+        "description": "Production-ready files, usage guides and post-delivery support included."
+      }
+    }
   }
 }

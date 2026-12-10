@@ -2,6 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import styles from "./ServicesHero.module.css";
 
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export default function ServicesHero({ serviceCount }: Props) {
+  const t = useTranslations("services");
   const sectionRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -38,16 +40,15 @@ export default function ServicesHero({ serviceCount }: Props) {
           <span className={styles.count}>
             ({String(serviceCount).padStart(2, "0")})
           </span>
-          <span className={styles.annotation}>servicios creativos</span>
+          <span className={styles.annotation}>{t("annotation")}</span>
         </div>
         <h1 className={`${styles.title} ${styles.animItem}`}>
-          Lo que
+          {t("titleLead")}
           <br />
-          <span className={styles.titleAccent}>hacemos</span>
+          <span className={styles.titleAccent}>{t("titleAccent")}</span>
         </h1>
         <p className={`${styles.subtitle} ${styles.animItem}`}>
-          Cada servicio es un proceso, no una lista de precios. Investigamos,
-          diseñamos, iteramos y entregamos piezas que funcionan.
+          {t("subtitle")}
         </p>
       </div>
     </section>

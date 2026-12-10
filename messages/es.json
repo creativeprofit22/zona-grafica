@@ -47,5 +47,33 @@
   "language": {
     "switchTo": "English",
     "current": "Español"
+  },
+  "services": {
+    "label": "(servicios)",
+    "annotation": "servicios creativos",
+    "titleLead": "Lo que",
+    "titleAccent": "hacemos",
+    "homeTitle": "Lo que hacemos",
+    "subtitle": "Cada servicio es un proceso, no una lista de precios. Investigamos, diseñamos, iteramos y entregamos piezas que funcionan.",
+    "processLabel": "(proceso)",
+    "processTitle": "Así trabajamos",
+    "steps": {
+      "listen": {
+        "title": "Escuchamos",
+        "description": "Entendemos tu negocio, tu audiencia y tus objetivos antes de tocar un solo pixel."
+      },
+      "research": {
+        "title": "Investigamos",
+        "description": "Analizamos el mercado, la competencia y las oportunidades para definir la estrategia."
+      },
+      "create": {
+        "title": "Creamos",
+        "description": "Diseñamos, iteramos y refinamos hasta que cada pieza comunique exactamente lo que debe."
+      },
+      "deliver": {
+        "title": "Entregamos",
+        "description": "Archivos listos para producción, guías de uso y soporte post-entrega incluido."
+      }
+    }
   }
 }
