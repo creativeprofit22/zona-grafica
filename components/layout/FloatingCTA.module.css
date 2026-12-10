@@ -9,7 +9,6 @@
   border-radius: 50%;
   background: #25d366;
   color: white;
-  display: flex;
   align-items: center;
   justify-content: center;
   box-shadow:
@@ -18,16 +17,27 @@
   opacity: 0;
   transform: scale(0.6) translateY(20px);
   pointer-events: none;
+  /* out of the layout (and tab order) until shown */
+  display: none;
   transition:
     opacity 0.4s var(--ease-out),
     transform 0.4s var(--ease-out),
-    box-shadow 0.3s var(--ease-out);
+    box-shadow 0.3s var(--ease-out),
+    display 0.4s allow-discrete;
 }
 
 .fab.visible {
+  display: flex;
   opacity: 1;
   transform: scale(1) translateY(0);
   pointer-events: auto;
+}
+
+@starting-style {
+  .fab.visible {
+    opacity: 0;
+    transform: scale(0.6) translateY(20px);
+  }
 }
 
 .fab:hover {
@@ -35,6 +45,12 @@
   box-shadow:
     0 6px 20px rgba(37, 211, 102, 0.45),
     0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.fab:focus-visible {
+  /* ink-blue reads on both paper (4.2:1) and the ink footer (4:1) the button floats over */
+  outline: 3px solid var(--ink-blue);
+  outline-offset: 4px;
 }
 
 .fab:active {

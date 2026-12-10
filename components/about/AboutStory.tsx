@@ -48,14 +48,15 @@ export default function AboutStory({ segments }: Props) {
       const words = el.querySelectorAll<HTMLElement>(`.${styles.storyWord}`);
       if (!words.length) return;
 
-      gsap.set(words, { color: "var(--muted-light)" });
+      // dim start stays readable (AA on paper and cream)
+      gsap.set(words, { color: "var(--muted)" });
 
       for (const word of words) {
         const finalColor =
           styles.accent && word.classList.contains(styles.accent)
-            ? "var(--accent)"
+            ? "var(--accent-ink)"
             : styles.ochre && word.classList.contains(styles.ochre)
-              ? "var(--ochre)"
+              ? "var(--ochre-ink)"
               : "var(--fg-dark)";
 
         gsap.to(word, {
@@ -135,7 +136,9 @@ export default function AboutStory({ segments }: Props) {
 
         <div className={styles.content}>
           <div className={styles.pullQuote}>
-            <span className={styles.quoteMarks}>"</span>
+            <span className={styles.quoteMarks} aria-hidden="true">
+              "
+            </span>
             <blockquote className={styles.quote}>
               El buen diseño no es un lujo, es la forma más honesta de
               comunicar.

@@ -21,7 +21,7 @@
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
-  color: var(--ochre);
+  color: var(--ochre-ink);
   letter-spacing: 0.02em;
 }
 
@@ -31,7 +31,7 @@
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--muted-light);
+  color: var(--muted);
 }
 
 /* ─── Title ──────────────────────────────────────────────── */
@@ -55,7 +55,7 @@
   font-weight: 400;
   font-style: italic;
   line-height: 1.1;
-  color: var(--accent);
+  color: var(--ink-blue);
 }
 
 /* ─── Intro ──────────────────────────────────────────────── */
@@ -85,7 +85,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted-light);
+  color: var(--muted);
   display: block;
   margin-bottom: 16px;
 }
@@ -106,7 +106,7 @@
 }
 
 .sectorDot {
-  color: var(--stone);
+  color: var(--muted);
   font-size: 14px;
 }
 

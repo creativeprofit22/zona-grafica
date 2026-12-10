@@ -69,6 +69,11 @@
   opacity: 0.05;
 }
 
+/* Decorative watermark: drawn by CSS so it is not page text */
+.number::before {
+  content: attr(data-number);
+}
+
 /* ─── Image Column ──────────────────────────────────────── */
 .imageCol {
   position: relative;

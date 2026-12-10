@@ -23,6 +23,7 @@ export default function FloatingCTA() {
       rel="noopener noreferrer"
       className={`${styles.fab} ${visible ? styles.visible : ""}`}
       aria-label="Contáctanos por WhatsApp"
+      inert={!visible}
     >
       <span className={styles.srOnly}>WhatsApp</span>
       <svg

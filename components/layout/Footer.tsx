@@ -19,7 +19,7 @@ export default async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-theme="dark">
       <div className={styles.inner}>
         {/* ── Column 1: Brand + Coordinates ── */}
         <div className={styles.brand}>

@@ -12,7 +12,9 @@
   /* Chameleon palette */
   --accent: #2aa876; /* teal-green — primary CTA, chameleon body */
   --accent-hover: #34b67a;
+  --accent-ink: #177550; /* accent dark enough for small text on paper/cream (AA) */
   --ochre: #f5a623; /* golden yellow — section numbers, highlights, chameleon head */
+  --ochre-ink: #8a5a00; /* ochre dark enough for small text on paper/cream (AA) */
   --ink-blue: #1d8a5f; /* deep green-teal — secondary accent */
   --purple: #7b2fbe; /* chameleon tail purple — secondary accent */
   --stone: #c4b9a8; /* cantera stone — borders, subtle fills */
@@ -38,7 +40,7 @@
   /* Foreground */
   --fg-dark: #1a1714; /* primary text on light */
   --fg-light: #faf9f6; /* text on dark sections */
-  --muted: #7a756e; /* secondary text, captions */
+  --muted: #68635c; /* secondary text, captions (AA on paper and cream) */
   --muted-light: #b0a99f; /* tertiary, timestamps */
 
   /* Borders */
@@ -81,7 +83,7 @@
   --bg: var(--bg-cream);
   --fg: var(--fg-dark);
   --border: var(--border-light);
-  --muted: #7a756e;
+  --muted: #68635c;
 }
 
 /* Dark section — hero, footer, CTA */
@@ -89,7 +91,8 @@
   --bg: var(--bg-ink);
   --fg: var(--fg-light);
   --border: var(--border-dark);
-  --muted: rgba(250, 249, 246, 0.55);
+  --muted: rgba(250, 249, 246, 0.7);
+  color-scheme: dark;
 }
 
 /* ─── Eliminate subpixel gaps between sections ─────────────── */
@@ -172,13 +175,17 @@ img {
 }
 
 /* ─── Section Number Labels (01 ———) ─────────────────────── */
+[data-theme="dark"] .section-number {
+  color: var(--ochre);
+}
+
 .section-number {
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--ochre);
+  color: var(--ochre-ink);
 }
 
 /* ─── Scroll-reveal animations ───────────────────────────── */
@@ -344,6 +351,14 @@ img {
   }
 }
 
+/* High-contrast mode: no half-faded text from GSAP reveals (decorative aria-hidden pieces keep theirs) */
+@media (forced-colors: active) {
+  #main-content :not([aria-hidden="true"]) {
+    /* biome-ignore lint/complexity/noImportantStyles: must beat GSAP inline opacity */
+    opacity: 1 !important;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--fg-dark);
   outline-offset: 3px;
@@ -351,6 +366,11 @@ img {
 
 [data-theme="dark"] :focus-visible {
   outline-color: var(--fg-light);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-ink);
 }
 
 /* ─── Custom Scrollbar ──────────────────────────────────────── */
@@ -389,6 +409,12 @@ html {
 
 .skip-to-content:focus {
   top: 0;
+}
+
+/* Ring sits inside: above it is the viewport edge */
+.skip-to-content:focus-visible {
+  outline: 3px solid var(--bg-ink);
+  outline-offset: -5px;
 }
 
 /* ─── Initial Page Load ─────────────────────────────────────── */

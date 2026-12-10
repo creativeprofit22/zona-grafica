@@ -27,7 +27,7 @@
 }
 
 .line1 {
-  color: var(--accent);
+  color: var(--ink-blue);
 }
 
 .line2 em {
@@ -130,6 +130,11 @@
 
 .arrow {
   transition: transform var(--duration-fast) var(--ease-out);
+}
+
+/* decorative, drawn by CSS so it is not page text */
+.arrow::before {
+  content: "→";
 }
 
 .whatsapp:hover .arrow {

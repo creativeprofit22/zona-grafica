@@ -4,7 +4,6 @@
   padding: var(--space-xl) 48px var(--space-md);
   background: var(--bg-ink);
   position: relative;
-  overflow: hidden;
 }
 
 .inner {
@@ -45,7 +44,7 @@
 
 .tagline {
   font-size: 13px;
-  color: rgba(250, 249, 246, 0.45);
+  color: rgba(250, 249, 246, 0.7);
   line-height: 1.45;
   max-width: 280px;
 }
@@ -59,7 +58,7 @@
 
 .location {
   font-size: 12px;
-  color: rgba(250, 249, 246, 0.45);
+  color: rgba(250, 249, 246, 0.7);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -85,7 +84,7 @@
   gap: 8px;
   font-size: 13px;
   font-weight: 500;
-  color: rgba(250, 249, 246, 0.45);
+  color: rgba(250, 249, 246, 0.7);
   transition: color var(--duration-fast) var(--ease-out);
   letter-spacing: 0.01em;
 }
@@ -124,7 +123,7 @@
 .email,
 .phone {
   font-size: 12px;
-  color: rgba(250, 249, 246, 0.45);
+  color: rgba(250, 249, 246, 0.7);
   transition: color var(--duration-fast) var(--ease-out);
 }
 
@@ -147,7 +146,7 @@
   height: 36px;
   border-radius: 50%;
   background: rgba(250, 249, 246, 0.08);
-  color: rgba(250, 249, 246, 0.55);
+  color: rgba(250, 249, 246, 0.75);
   transition:
     color var(--duration-fast) var(--ease-out),
     background var(--duration-fast) var(--ease-out),
@@ -170,14 +169,14 @@
 .newsletterLabel {
   font-size: 11px;
   font-weight: 600;
-  color: rgba(250, 249, 246, 0.45);
+  color: rgba(250, 249, 246, 0.7);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
 
 .newsletterDesc {
   font-size: 12px;
-  color: rgba(250, 249, 246, 0.35);
+  color: rgba(250, 249, 246, 0.6);
   line-height: 1.45;
   max-width: 220px;
 }
@@ -203,18 +202,28 @@
 }
 
 .newsletterInput::placeholder {
-  color: rgba(250, 249, 246, 0.25);
+  color: var(--muted-light);
+}
+
+.newsletterInput:autofill {
+  -webkit-text-fill-color: var(--fg-light);
+  box-shadow: 0 0 0 100px var(--bg-ink) inset;
 }
 
 .newsletterInput:focus {
   border-color: var(--accent);
 }
 
+.newsletterInput:focus-visible {
+  outline: 2px solid var(--fg-light);
+  outline-offset: 2px;
+}
+
 .newsletterButton {
   background: var(--accent);
   border: 1px solid var(--accent);
   border-radius: 0 4px 4px 0;
-  color: var(--fg-light);
+  color: var(--bg-ink);
   padding: 8px 14px;
   font-size: 14px;
   font-weight: 600;
@@ -279,13 +288,13 @@
 
 .copyright {
   font-size: 11px;
-  color: rgba(250, 249, 246, 0.35);
+  color: rgba(250, 249, 246, 0.6);
   letter-spacing: 0.02em;
 }
 
 .craft {
   font-size: 11px;
-  color: rgba(250, 249, 246, 0.35);
+  color: rgba(250, 249, 246, 0.6);
   letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
 }

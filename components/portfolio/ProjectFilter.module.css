@@ -58,12 +58,12 @@
 .count {
   font-size: 12px;
   font-weight: 400;
-  color: var(--muted-light);
+  color: var(--muted);
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .active .count {
-  color: var(--muted);
+  color: var(--fg-dark);
 }
 
 /* ─── Responsive ─────────────────────────────────────────── */

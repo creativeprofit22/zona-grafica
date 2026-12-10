@@ -21,7 +21,7 @@
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
-  color: var(--ochre);
+  color: var(--ochre-ink);
   letter-spacing: 0.02em;
 }
 
@@ -31,7 +31,7 @@
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--muted-light);
+  color: var(--muted);
 }
 
 /* ─── Content Layout ─────────────────────────────────────── */
@@ -90,17 +90,18 @@
 }
 
 /* ─── Story Word Illuminate ─────────────────────────────── */
+/* Final colours by default so the story reads without JS; GSAP dims then lights them on scroll */
 .storyWord {
-  color: var(--muted-light);
+  color: var(--fg-dark);
   transition: color 0.3s ease;
 }
 
 .storyWord.accent {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .storyWord.ochre {
-  color: var(--ochre);
+  color: var(--ochre-ink);
 }
 
 /* ─── Milestones ─────────────────────────────────────────── */

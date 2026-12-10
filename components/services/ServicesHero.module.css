@@ -20,7 +20,7 @@
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
-  color: var(--ochre);
+  color: var(--ochre-ink);
   letter-spacing: 0.02em;
 }
 
@@ -30,7 +30,7 @@
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--muted-light);
+  color: var(--muted);
 }
 
 .title {
@@ -43,11 +43,7 @@
 
 .titleAccent {
   font-style: italic;
-  color: var(--accent);
-  background: var(--gradient-teal-ochre);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--ink-blue);
   padding-right: 0.05em;
 }
 

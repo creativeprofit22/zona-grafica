@@ -17,7 +17,7 @@
 .labelNumber {
   font-size: 12px;
   font-weight: 600;
-  color: var(--ochre);
+  color: var(--ochre-ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -72,7 +72,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .featuredTitle {
@@ -100,7 +100,7 @@
 }
 
 .metaDot {
-  color: var(--ochre);
+  color: var(--ochre-ink);
 }
 
 .featuredImage {
@@ -162,7 +162,7 @@
 .listIndex {
   font-size: 12px;
   font-weight: 600;
-  color: var(--ochre);
+  color: var(--ochre-ink);
   font-variant-numeric: tabular-nums;
   padding-top: 4px;
 }
@@ -211,7 +211,7 @@
 
 .listTime {
   font-size: 11px;
-  color: var(--muted-light);
+  color: var(--muted);
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
@@ -224,7 +224,7 @@
   text-align: center;
   font-size: 13px;
   font-style: italic;
-  color: var(--muted-light);
+  color: var(--muted);
 }
 
 /* ─── Empty State ────────────────────────────────────────── */

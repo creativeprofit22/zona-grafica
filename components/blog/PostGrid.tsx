@@ -98,7 +98,7 @@ export default function PostGrid({ posts }: Props) {
                 src={featured.image}
                 alt={featured.title}
                 fill
-                sizes="(max-width: 768px) 100vw, 45vw"
+                sizes="(max-width: 768px) 100vw, 55vw"
               />
             ) : (
               <div

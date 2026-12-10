@@ -52,20 +52,21 @@
   border: none;
   border-bottom: 2px solid var(--stone);
   padding: 0 0 4px;
+  caret-color: var(--ink-blue);
   width: 100%;
   transition: border-color var(--duration-fast) var(--ease-out);
 }
 
 .inlineInput::placeholder,
 .inlineTextarea::placeholder {
-  color: var(--muted-light);
+  color: var(--muted);
   font-weight: 400;
   font-style: italic;
 }
 
 /* Select placeholder state — match input placeholder color */
 .inlineSelect:invalid {
-  color: var(--muted-light);
+  color: var(--muted);
   font-weight: 400;
   font-style: italic;
 }
@@ -90,6 +91,25 @@
   background-position: right 4px bottom 10px;
   padding-right: 28px;
   cursor: pointer;
+}
+
+/* biome-ignore lint/correctness/noUnknownPseudoElement: ::picker(select) styles the open select list */
+.inlineSelect::picker(select) {
+  background: var(--bg-paper);
+  color: var(--fg-dark);
+}
+
+@supports (appearance: base-select) {
+  .inlineSelect,
+  /* biome-ignore lint/correctness/noUnknownPseudoElement: customizable select */
+    .inlineSelect::picker(select) {
+    appearance: base-select;
+  }
+
+  /* biome-ignore lint/correctness/noUnknownPseudoElement: the SVG background is the arrow */
+  .inlineSelect::picker-icon {
+    display: none;
+  }
 }
 
 .inlineSelect option {

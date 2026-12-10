@@ -41,7 +41,8 @@ export default function ServiceCard({ service, index }: Props) {
       if (words.length > 0) {
         gsap.fromTo(
           words,
-          { opacity: 0.15 },
+          // 0.55 keeps the unlit title at 3.8:1, above the large-text minimum
+          { opacity: 0.55 },
           {
             opacity: 1,
             duration: 0.8,
@@ -136,7 +137,11 @@ export default function ServiceCard({ service, index }: Props) {
       className={styles.card}
     >
       <div className={styles.numberCol}>
-        <span className={styles.number}>{service.number}</span>
+        <span
+          className={styles.number}
+          aria-hidden="true"
+          data-number={service.number}
+        />
       </div>
 
       <div className={styles.cardInner}>
@@ -157,7 +162,7 @@ export default function ServiceCard({ service, index }: Props) {
               src={service.image}
               alt={service.title}
               fill
-              sizes="(max-width: 768px) 100vw, 45vw"
+              sizes="(max-width: 768px) 100vw, 80vw"
               style={{ objectFit: "cover" }}
             />
           </ImageReveal>
