@@ -154,6 +154,28 @@ _No active work in progress._
 
 ## Polish
 
+### UI/UX hard rule — uimaxxxing only, no exceptions
+
+- **Everything** touching UI or UX in this project goes through the uimaxxxing
+  toolchain and methodology: code edits, CSS, layout, motion, copy/microcopy,
+  visual reviews, critiques, "what do you think" questions, **brainstorming,
+  ideation and direction talks**. No freehand design opinions, ever.
+- Before the first such turn of a session — including a pure brainstorm with
+  no code — read `01-contract.md`, `02-protocol.md`, `03-eyes.md` and
+  `07-voice.md`, plus the topic shards the subject touches. Ground ideas in
+  the eyes probes and `.gg/style-pack.md`, not in taste or memory.
+- The "explanation-only stays inspection" and "Non-UI work needs none of it"
+  lines below never exempt UI/UX discussion from this rule; they only mean no
+  app edits without approval.
+- **Enforced in code:** the git pre-commit hook (`.git/hooks/pre-commit` →
+  `scripts/ui-gate.ts`, logic in `lib/ui-gate.ts`) blocks any commit that
+  stages UI files (`components/`, `app/**/*.tsx|css` except `app/api/`,
+  `messages/`, `data/`, `public/images|fonts/`, `mdx-components.tsx`) unless
+  a passing page-sweep `summary.json` under `.gg/eyes/page-sweep/` is newer
+  than every changed file. Always run page-sweep with
+  `--out .gg/eyes/page-sweep/<run>`. Check before committing with
+  `bun run ui:gate`. Never bypass with `--no-verify`.
+
 This project uses the `uimaxxxing` reference-image-to-UI methodology. The
 agent contract lives at `C:/ggcoder-projects/uimaxxxing/AGENTS.md`. Per-project decisions
 (material map, palette, fonts, off-limits, density config) live in
