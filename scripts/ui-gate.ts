@@ -1,5 +1,5 @@
 // Usage: bun scripts/ui-gate.ts            (checks staged files; used by the pre-commit hook)
-//        bun scripts/ui-gate.ts --worktree (checks all uncommitted changes)
+//        bun scripts/ui-gate.ts --worktree (checks all uncommitted changes, including untracked files)
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -9,10 +9,20 @@ const worktree = process.argv.includes("--worktree");
 const gitArgs = worktree
   ? ["diff", "HEAD", "--name-only", "--diff-filter=ACMR"]
   : ["diff", "--cached", "--name-only", "--diff-filter=ACMR"];
-const names = execFileSync("git", gitArgs, { encoding: "utf8" })
-  .split("\n")
-  .map((s) => s.trim())
-  .filter(Boolean);
+const gitList = (args: string[]) =>
+  execFileSync("git", args, { encoding: "utf8" })
+    .split("\n")
+    .map((s) => s.trim())
+    .filter(Boolean);
+// `git diff HEAD` never lists untracked files, so brand-new UI files need ls-files.
+const names = [
+  ...new Set([
+    ...gitList(gitArgs),
+    ...(worktree
+      ? gitList(["ls-files", "--others", "--exclude-standard"])
+      : []),
+  ]),
+];
 const changed = names
   .filter((p) => existsSync(p))
   .map((path) => ({ path, mtimeMs: statSync(path).mtimeMs }));
